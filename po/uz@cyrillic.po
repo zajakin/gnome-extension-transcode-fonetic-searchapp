@@ -1,0 +1,84 @@
+# Uzbek (Cyrillic) translation for Transcode App Search (Fonetic).
+# This file is distributed under the same license as the extension.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: transcode-fonetic-searchapp\n"
+"Report-Msgid-Bugs-To: https://github.com/zajakin/gnome-extension-transcode-fonetic-searchapp/issues\n"
+"POT-Creation-Date: 2026-12-06 12:00+0000\n"
+"PO-Revision-Date: 2026-12-06 12:00+0000\n"
+"Last-Translator: Pawel Zayakin\n"
+"Language-Team: Uzbek (Cyrillic)\n"
+"Language: uz@cyrillic\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/prefs.js:31
+msgid "Transliteration Settings"
+msgstr "Транслитерация созламалари"
+
+#: src/prefs.js:36
+msgid "Transliteration Methods"
+msgstr "Транслитерация усуллари"
+
+#: src/prefs.js:37
+msgid "Enable or disable different transliteration methods"
+msgstr "Транслитерация усулларини ёқиш ёки ўчириш"
+
+#: src/prefs.js:52
+msgid "Cyrillic to Latin"
+msgstr "Кирилл → лотин"
+
+#: src/prefs.js:53
+msgid "Search 'Учеу' to find 'Extensions'"
+msgstr "«Учеу» киритилса, «Extensions» топилади"
+
+#: src/prefs.js:71
+msgid "Latin to Cyrillic"
+msgstr "Лотин → кирилл"
+
+#: src/prefs.js:72
+msgid "Search 'Hfcib' to find 'Расширения'"
+msgstr "«Hfcib» киритилса, «Расширения» топилади"
+
+#: src/prefs.js:90
+msgid "Phonetic Layout"
+msgstr "Фонетик тартиб"
+
+#: src/prefs.js:92
+msgid "Support phonetic: 'Ras[i' to find 'Расширения' and 'Еьтен' to find 'Extensions'"
+msgstr "«Ras[i» киритилса — «Расширения», «Еьтен» киритилса — «Extensions» топилади"
+
+#: src/prefs.js:102
+msgid "Keyboard Layouts"
+msgstr "Клавиатура тартиблари"
+
+#: src/prefs.js:103
+msgid "Taken from the system input sources (Settings → Keyboard). If none of them is supported, Russian and Ukrainian are used."
+msgstr "Тизимнинг киритиш манбаларидан олинади (Созламалар → Клавиатура). Улардан бирортаси қўллаб-қувватланмаса, рус ва украин тартиблари ишлатилади."
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:6
+msgid "Enable Cyrillic to Latin transliteration"
+msgstr "Кириллдан лотинга транслитерацияни ёқиш"
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:7
+msgid "Transliterate Cyrillic characters to Latin alphabet"
+msgstr "Лотин ўрнига кирилл тартибида терилган сўров бўйича қидириш"
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:11
+msgid "Enable Latin to Cyrillic transliteration"
+msgstr "Лотиндан кириллга транслитерацияни ёқиш"
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:12
+msgid "Transliterate Latin characters to Cyrillic alphabet"
+msgstr "Кирилл ўрнига лотин тартибида терилган сўров бўйича қидириш"
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:16
+msgid "Enable phonetic layout transliteration"
+msgstr "Фонетик тартиб транслитерациясини ёқиш"
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:17
+msgid "Support phonetic keyboard layout transliteration"
+msgstr "Фонетик тартибда терилган сўров бўйича қидириш"

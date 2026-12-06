@@ -1,0 +1,84 @@
+# Macedonian translation for Transcode App Search (Fonetic).
+# This file is distributed under the same license as the extension.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: transcode-fonetic-searchapp\n"
+"Report-Msgid-Bugs-To: https://github.com/zajakin/gnome-extension-transcode-fonetic-searchapp/issues\n"
+"POT-Creation-Date: 2026-12-06 12:00+0000\n"
+"PO-Revision-Date: 2026-12-06 12:00+0000\n"
+"Last-Translator: Pawel Zayakin\n"
+"Language-Team: Macedonian\n"
+"Language: mk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n%10==1 && n%100!=11 ? 0 : 1);\n"
+
+#: src/prefs.js:31
+msgid "Transliteration Settings"
+msgstr "Поставки за транслитерација"
+
+#: src/prefs.js:36
+msgid "Transliteration Methods"
+msgstr "Начини на транслитерација"
+
+#: src/prefs.js:37
+msgid "Enable or disable different transliteration methods"
+msgstr "Вклучување и исклучување на начините на транслитерација"
+
+#: src/prefs.js:52
+msgid "Cyrillic to Latin"
+msgstr "Кирилица → латиница"
+
+#: src/prefs.js:53
+msgid "Search 'Учеу' to find 'Extensions'"
+msgstr "Внесувањето „Учеу“ ќе најде „Extensions“"
+
+#: src/prefs.js:71
+msgid "Latin to Cyrillic"
+msgstr "Латиница → кирилица"
+
+#: src/prefs.js:72
+msgid "Search 'Hfcib' to find 'Расширения'"
+msgstr "Внесувањето „Hfcib“ ќе најде „Расширения“"
+
+#: src/prefs.js:90
+msgid "Phonetic Layout"
+msgstr "Фонетски распоред"
+
+#: src/prefs.js:92
+msgid "Support phonetic: 'Ras[i' to find 'Расширения' and 'Еьтен' to find 'Extensions'"
+msgstr "Внесувањето „Ras[i“ ќе најде „Расширения“, а „Еьтен“ — „Extensions“"
+
+#: src/prefs.js:102
+msgid "Keyboard Layouts"
+msgstr "Распореди на тастатура"
+
+#: src/prefs.js:103
+msgid "Taken from the system input sources (Settings → Keyboard). If none of them is supported, Russian and Ukrainian are used."
+msgstr "Се земаат од изворите за внес во системот (Поставки → Тастатура). Ако ниеден од нив не е поддржан, се користат рускиот и украинскиот."
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:6
+msgid "Enable Cyrillic to Latin transliteration"
+msgstr "Вклучи транслитерација од кирилица во латиница"
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:7
+msgid "Transliterate Cyrillic characters to Latin alphabet"
+msgstr "Пребарување според барање внесено со кириличен распоред наместо латиничен"
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:11
+msgid "Enable Latin to Cyrillic transliteration"
+msgstr "Вклучи транслитерација од латиница во кирилица"
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:12
+msgid "Transliterate Latin characters to Cyrillic alphabet"
+msgstr "Пребарување според барање внесено со латиничен распоред наместо кириличен"
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:16
+msgid "Enable phonetic layout transliteration"
+msgstr "Вклучи транслитерација за фонетски распоред"
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:17
+msgid "Support phonetic keyboard layout transliteration"
+msgstr "Пребарување според барање внесено со фонетски распоред"

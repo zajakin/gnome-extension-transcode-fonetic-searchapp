@@ -1,6 +1,6 @@
 # gnome-extension-transcode-fonetic-searchapp
 
-Gnome-shell extension making apps search in launcher layout-idependent Simply install, enable and try to search app like 'ашду' - file-roller appears in search result.
+Gnome-shell extension making apps search in launcher layout-independent. Simply install, enable and try to search app like 'ашду' - file-roller appears in search result.
 
 Расширение для gnome-shell, которое позволяет искать приложения и документы не переключая раскладки клавиатуры. Если вы вводите в поиске, например, 'ашду', то в результатах отобразится приложение file-roller. (Справедливо для случая, если у вас английская локализация)
 
@@ -8,10 +8,33 @@ Gnome-shell extension making apps search in launcher layout-idependent Simply in
 
 ✅ Поддержка фонетической раскладки - добавлена отдельная карта для фонетической раскладки
 
+✅ Все кириллические раскладки из системы (68 раскладок и вариантов): русская (включая фонетические), украинская, белорусская, болгарская, сербская, черногорская, македонская, русинская, казахская, киргизская, таджикская, узбекская, азербайджанская, монгольская, татарская, башкирская, чувашская, якутская, осетинская, коми, марийская, удмуртская, калмыцкая, абхазская. Используются те раскладки, которые добавлены в системе (Параметры → Клавиатура → Источники ввода); если ни одной из них нет — русская и украинская
+
+✅ Интерфейс переведён на русский, украинский, белорусский, болгарский, сербский (кириллица и латиница), македонский, казахский, киргизский, таджикский, узбекский, монгольский, татарский, а также черновые переводы на чувашский, осетинский и якутский (нужна проверка носителями языка)
+
 ✅ Система настроек - добавлена поддержка GSettings для управления включением/отключением методов транслитерации
 
-```         
-Поместите файлы из папки "src" в "~/.local/share/gnome-shell/extensions/transcode-fonetic-searchapp@zajakin.github.io/"
+## Установка
 
-Перезагрузитесь
+Соберите архив (переводы из `po/` компилируются автоматически) и установите его:
+
+```bash
+gnome-extensions pack src --podir=../po --extra-source=layouts.js --force
+gnome-extensions install --force transcode-fonetic-searchapp@zajakin.github.io.shell-extension.zip
 ```
+
+Затем перезайдите в сеанс и включите расширение в приложении «Расширения».
+
+## Перевод
+
+Переводы лежат в каталоге `po/` (`ru.po`, `uk.po`), шаблон — `po/transcode-fonetic-searchapp.pot`.
+
+Обновить шаблон после изменения строк в коде:
+
+```bash
+xgettext --from-code=UTF-8 -k_ -o po/transcode-fonetic-searchapp.pot \
+  src/prefs.js src/schemas/*.gschema.xml
+for f in po/*.po; do msgmerge -U "$f" po/transcode-fonetic-searchapp.pot; done
+```
+
+Новый язык: `msginit -i po/transcode-fonetic-searchapp.pot -l <код> -o po/<код>.po` и добавить код в `po/LINGUAS`.

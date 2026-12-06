@@ -3,185 +3,91 @@ import Shell from "gi://Shell";
 import * as AppDisplay from "resource:///org/gnome/shell/ui/appDisplay.js";
 import { Extension } from "resource:///org/gnome/shell/extensions/extension.js";
 
-// Cyrillic to Latin transliteration
-const cyrillicToLatinDefault = new Map([
-  ["а", "f"],
-  ["б", ","],
-  ["в", "d"],
-  ["г", "u"],
-  ["д", "l"],
-  ["е", "t"],
-  ["ё", "`"],
-  ["ж", ";"],
-  ["з", "p"],
-  ["и", "b"],
-  ["й", "q"],
-  ["к", "r"],
-  ["л", "k"],
-  ["м", "v"],
-  ["н", "y"],
-  ["о", "j"],
-  ["п", "g"],
-  ["р", "h"],
-  ["с", "c"],
-  ["т", "n"],
-  ["у", "e"],
-  ["ы", "s"],
-  ["і", "s"],
-  ["х", "["],
-  ["ф", "a"],
-  ["ц", "w"],
-  ["ч", "x"],
-  ["ш", "i"],
-  ["щ", "o"],
-  ["ь", "m"],
-  ["ъ", "]"],
-  ["ї", "]"],
-  ["э", "'"],
-  ["є", ""],
-  ["ю", "."],
-  ["я", "z"],
-]);
-
-// Default phonetic layout
-const phoneticLayoutDefault = new Map([
-  ["а", "a"],
-  ["б", "b"],
-  ["в", "w"],
-  ["г", "g"],
-  ["д", "d"],
-  ["е", "e"],
-  ["ё", "#"],
-  ["ж", "v"],
-  ["з", "z"],
-  ["и", "i"],
-  ["й", "j"],
-  ["к", "k"],
-  ["л", "l"],
-  ["м", "m"],
-  ["н", "n"],
-  ["о", "o"],
-  ["п", "p"],
-  ["р", "r"],
-  ["с", "s"],
-  ["т", "t"],
-  ["у", "u"],
-  ["ы", "y"],
-  ["х", "h"],
-  ["ф", "f"],
-  ["ц", "c"],
-  ["ч", "="],
-  ["ш", "["],
-  ["щ", "]"],
-  ["ь", "x"],
-  ["ъ", "%"],
-  ["э", "\\"],
-  ["ю", "`"],
-  ["я", "q"],
-]);
-
-const cyrillicToLatin = new Map(cyrillicToLatinDefault);
-const latinToCyrillic = new Map();
-const phoneticLayout = new Map(phoneticLayoutDefault);
-const phoneticToLatin = new Map();
-
-function generateInvertedDict(sourceMap, destMap) {
-  sourceMap.forEach((value, key) => {
-    destMap.set(value, key);
-  });
-}
+import {
+  activeLayouts,
+  detectLayouts,
+  getLayoutMaps,
+  isPhonetic,
+} from "./layouts.js";
 
 function transcode(source, transcodeCharMap) {
-  source = source.toLowerCase();
-  return [...source].map((char) => transcodeCharMap.get(char) || char).join("");
+  return [...source.toLowerCase()]
+    .map((char) => transcodeCharMap.get(char) ?? char)
+    .join("");
 }
 
 let originalGetInitialResultSet = null;
 
 export default class TranscodeAppSearchExtension extends Extension {
   enable() {
-    if (originalGetInitialResultSet === null) {
-      generateInvertedDict(cyrillicToLatin, latinToCyrillic);
-      generateInvertedDict(phoneticLayout, phoneticToLatin);
+    if (originalGetInitialResultSet !== null) return;
 
-      this._settings = this.getSettings();
-      const settings = this._settings;
+    this._settings = this.getSettings();
+    const settings = this._settings;
 
-      originalGetInitialResultSet =
-        AppDisplay.AppSearchProvider.prototype.getInitialResultSet;
+    // Layouts are taken from the system keyboard input sources
+    this._inputSources = new Gio.Settings({
+      schema_id: "org.gnome.desktop.input-sources",
+    });
+    let detected = detectLayouts(this._inputSources);
+    this._inputSourcesChangedId = this._inputSources.connect(
+      "changed::sources",
+      () => {
+        detected = detectLayouts(this._inputSources);
+      },
+    );
 
-      // Make async
-      AppDisplay.AppSearchProvider.prototype.getInitialResultSet =
-        async function (terms, cancellable) {
-          let results = [];
+    originalGetInitialResultSet =
+      AppDisplay.AppSearchProvider.prototype.getInitialResultSet;
+    const original = originalGetInitialResultSet;
 
-          // await original search GNOME
-          let origResults = await originalGetInitialResultSet.call(
-            this,
-            terms,
-            cancellable,
-          );
-          if (Array.isArray(origResults)) {
-            results = origResults;
-          }
+    AppDisplay.AppSearchProvider.prototype.getInitialResultSet =
+      async function (terms, cancellable) {
+        // Original GNOME search (also waits for parental controls init)
+        const origResults = await original.call(this, terms, cancellable);
+        const results = Array.isArray(origResults) ? origResults : [];
 
-          let query = terms.join(" ");
-          let groups = [];
+        if (cancellable?.is_cancelled()) return results;
 
-          if (settings.get_boolean("enable-cyrillic-to-latin")) {
-            groups = groups.concat(
-              Gio.DesktopAppInfo.search(transcode(query, cyrillicToLatin)) ||
-                [],
-            );
-          }
+        const query = terms.join(" ");
+        const cyrillicToLatin = settings.get_boolean("enable-cyrillic-to-latin");
+        const latinToCyrillic = settings.get_boolean("enable-latin-to-cyrillic");
+        const phonetic = settings.get_boolean("enable-phonetic-layout");
 
-          if (settings.get_boolean("enable-latin-to-cyrillic")) {
-            groups = groups.concat(
-              Gio.DesktopAppInfo.search(transcode(query, latinToCyrillic)) ||
-                [],
-            );
-          }
+        // Unique transcoded queries that differ from the original one
+        const queries = new Set();
+        for (const id of activeLayouts(detected, phonetic)) {
+          const { toLatin, toCyrillic } = getLayoutMaps(id);
+          // Phonetic layouts are controlled by their own switch only
+          const isPhoneticLayout = isPhonetic(id);
+          if (cyrillicToLatin || isPhoneticLayout)
+            queries.add(transcode(query, toLatin));
+          if (latinToCyrillic || isPhoneticLayout)
+            queries.add(transcode(query, toCyrillic));
+        }
+        queries.delete(query.toLowerCase());
 
-          if (settings.get_boolean("enable-phonetic-layout")) {
-            groups = groups.concat(
-              Gio.DesktopAppInfo.search(transcode(query, phoneticLayout)) || [],
-            );
-            groups = groups.concat(
-              Gio.DesktopAppInfo.search(transcode(query, phoneticToLatin)) ||
-                [],
-            );
-          }
+        const usage = Shell.AppUsage.get_default();
+        const appSys = this._appSys ?? Shell.AppSystem.get_default();
+        const parental = this._parentalControlsManager;
+        const extraResults = [];
 
-          let usage = Shell.AppUsage.get_default();
-          let extraResults = [];
-
-          groups.forEach(function (group) {
-            if (!Array.isArray(group)) return;
-
-            let validApps = group.filter(function (appID) {
-              let app = Gio.DesktopAppInfo.new(appID);
-              return app && app.should_show();
+        for (const q of queries) {
+          for (const group of Shell.AppSystem.search(q) ?? []) {
+            const validApps = group.filter((appID) => {
+              const app = appSys.lookup_app(appID);
+              return (
+                app &&
+                app.app_info.should_show() &&
+                (!parental || parental.shouldShowApp(app.app_info))
+              );
             });
+            extraResults.push(...validApps.sort((a, b) => usage.compare(a, b)));
+          }
+        }
 
-            extraResults = extraResults.concat(
-              validApps.sort(function (a, b) {
-                return usage.compare(a, b);
-              }),
-            );
-          });
-
-          let combinedResults = results.concat(extraResults);
-          let seen = new Set();
-
-          return combinedResults.filter((appID) => {
-            if (seen.has(appID)) {
-              return false;
-            }
-            seen.add(appID);
-            return true;
-          });
-        };
-    }
+        return [...new Set([...results, ...extraResults])];
+      };
   }
 
   disable() {
@@ -190,8 +96,10 @@ export default class TranscodeAppSearchExtension extends Extension {
         originalGetInitialResultSet;
       originalGetInitialResultSet = null;
     }
-    latinToCyrillic.clear();
-    phoneticToLatin.clear();
+    if (this._inputSources) {
+      this._inputSources.disconnect(this._inputSourcesChangedId);
+      this._inputSources = null;
+    }
     this._settings = null;
   }
 }

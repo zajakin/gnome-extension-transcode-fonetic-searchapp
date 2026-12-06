@@ -1,9 +1,10 @@
 {
-  "description": "Searching apps both direct and transcoded name in fonetic layout (English, Russian, Ukrainian languages). Fork of Transcode App Search by Statyan",
+  "description": "Searching apps both direct and transcoded name in fonetic layout (all Cyrillic keyboard layouts: Russian, Ukrainian, Belarusian, Bulgarian, Serbian, Macedonian, Kazakh, Tatar and others). Fork of Transcode App Search by Statyan",
   "name": "Transcode App Search (Fonetic)",
-  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51", "52"],
   "url": "https://github.com/zajakin/gnome-extension-transcode-fonetic-searchapp",
   "uuid": "transcode-fonetic-searchapp@zajakin.github.io",
+  "gettext-domain": "transcode-fonetic-searchapp",
   "settings-schema": "org.gnome.shell.extensions.transcode-fonetic-searchapp",
   "version": 5
 }

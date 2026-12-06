@@ -1,0 +1,84 @@
+# Tajik translation for Transcode App Search (Fonetic).
+# This file is distributed under the same license as the extension.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: transcode-fonetic-searchapp\n"
+"Report-Msgid-Bugs-To: https://github.com/zajakin/gnome-extension-transcode-fonetic-searchapp/issues\n"
+"POT-Creation-Date: 2026-12-06 12:00+0000\n"
+"PO-Revision-Date: 2026-12-06 12:00+0000\n"
+"Last-Translator: Pawel Zayakin\n"
+"Language-Team: Tajik\n"
+"Language: tg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/prefs.js:31
+msgid "Transliteration Settings"
+msgstr "Танзимоти транслитератсия"
+
+#: src/prefs.js:36
+msgid "Transliteration Methods"
+msgstr "Усулҳои транслитератсия"
+
+#: src/prefs.js:37
+msgid "Enable or disable different transliteration methods"
+msgstr "Фаъол ё ғайрифаъол кардани усулҳои транслитератсия"
+
+#: src/prefs.js:52
+msgid "Cyrillic to Latin"
+msgstr "Кириллӣ → лотинӣ"
+
+#: src/prefs.js:53
+msgid "Search 'Учеу' to find 'Extensions'"
+msgstr "Бо ворид кардани «Учеу» «Extensions» ёфт мешавад"
+
+#: src/prefs.js:71
+msgid "Latin to Cyrillic"
+msgstr "Лотинӣ → кириллӣ"
+
+#: src/prefs.js:72
+msgid "Search 'Hfcib' to find 'Расширения'"
+msgstr "Бо ворид кардани «Hfcib» «Расширения» ёфт мешавад"
+
+#: src/prefs.js:90
+msgid "Phonetic Layout"
+msgstr "Тарҳбандии фонетикӣ"
+
+#: src/prefs.js:92
+msgid "Support phonetic: 'Ras[i' to find 'Расширения' and 'Еьтен' to find 'Extensions'"
+msgstr "Бо ворид кардани «Ras[i» «Расширения» ва бо «Еьтен» «Extensions» ёфт мешавад"
+
+#: src/prefs.js:102
+msgid "Keyboard Layouts"
+msgstr "Тарҳбандиҳои клавиатура"
+
+#: src/prefs.js:103
+msgid "Taken from the system input sources (Settings → Keyboard). If none of them is supported, Russian and Ukrainian are used."
+msgstr "Аз манбаъҳои вуруди система гирифта мешаванд (Танзимот → Клавиатура). Агар ягонтои онҳо дастгирӣ нашавад, тарҳбандиҳои русӣ ва украинӣ истифода мешаванд."
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:6
+msgid "Enable Cyrillic to Latin transliteration"
+msgstr "Фаъол кардани транслитератсия аз кириллӣ ба лотинӣ"
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:7
+msgid "Transliterate Cyrillic characters to Latin alphabet"
+msgstr "Ҷустуҷӯ аз рӯи дархосте, ки дар тарҳбандии кириллӣ ба ҷои лотинӣ чоп шудааст"
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:11
+msgid "Enable Latin to Cyrillic transliteration"
+msgstr "Фаъол кардани транслитератсия аз лотинӣ ба кириллӣ"
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:12
+msgid "Transliterate Latin characters to Cyrillic alphabet"
+msgstr "Ҷустуҷӯ аз рӯи дархосте, ки дар тарҳбандии лотинӣ ба ҷои кириллӣ чоп шудааст"
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:16
+msgid "Enable phonetic layout transliteration"
+msgstr "Фаъол кардани транслитератсияи тарҳбандии фонетикӣ"
+
+#: src/schemas/org.gnome.shell.extensions.transcode-fonetic-searchapp.gschema.xml:17
+msgid "Support phonetic keyboard layout transliteration"
+msgstr "Ҷустуҷӯ аз рӯи дархосте, ки дар тарҳбандии фонетикӣ чоп шудааст"

@@ -1,2 +1,5 @@
 .history
 .Rproj.user
+.Rhistory
+*.shell-extension.zip
+src/locale/
